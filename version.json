@@ -1,8 +1,8 @@
 {
-  "version": "2.3.3",
+  "version": "2.3.4",
   "published": "2026-12-13",
-  "notes": "https://github.com/mpegavi/HearClear/releases/tag/v2.3.3",
-  "zip": "https://github.com/mpegavi/hearclear-updates/releases/download/v2.3.3/HearClear-v2.3.3-windows-x64.zip",
-  "size": 30958015,
-  "sha256": "5edc9e271ed76da96b211ddf1ac2b60fbd0bb6a6657b082e4044aa4e35f0c43f"
+  "notes": "https://github.com/mpegavi/HearClear/releases/tag/v2.3.4",
+  "zip": "https://github.com/mpegavi/hearclear-updates/releases/download/v2.3.4/HearClear-v2.3.4-windows-x64.zip",
+  "size": 30935653,
+  "sha256": "a1518fa6e2e19f063a2fc76385c9702c3c9772c2ad99d213de0be4691243bb1f"
 }
