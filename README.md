@@ -4,7 +4,7 @@ HearClear 是面向 **GTA VI** 的 Windows 实时字幕 Mod。它会随游戏一
 
 它不绑定某一个启动器：只要你的 GTA VI 环境里有一个会加载 `mods` 文件夹的 Mod 加载器（例如 DelusionFix／LARP 自带的 `mods` 加载器，或其他兼容的加载器）就能使用。
 
-> 这里是 HearClear 的公开下载与更新页：安装包见 [Releases](https://github.com/mpegavi/hearclear-updates/releases/latest)，程序内的自动更新也从这里获取新版本。
+> 这里是 HearClear 的公开下载与更新页：安装包见 [Releases](https://github.com/mpegavi/hearclear-mods/releases/latest)，程序内的自动更新也从这里获取新版本。
 
 所有识别都在本机完成，音频不会上传。字幕库装好以后，断网也能正常使用。
 
@@ -41,7 +41,7 @@ HearClear 是面向 **GTA VI** 的 Windows 实时字幕 Mod。它会随游戏一
 
 ### 程序安装包
 
-`HearClear-vX.Y.Z-windows-x64.zip`（约 32 MB），在 [Releases](https://github.com/mpegavi/hearclear-updates/releases/latest) 下载。里面包含：
+`HearClear-vX.Y.Z-windows-x64.zip`（约 32 MB），在 [Releases](https://github.com/mpegavi/hearclear-mods/releases/latest) 下载。里面包含：
 
 | 文件 | 作用 |
 | --- | --- |
@@ -71,7 +71,7 @@ HearClear 是面向 **GTA VI** 的 Windows 实时字幕 Mod。它会随游戏一
 ## 安装要点
 
 1. 确认系统是 64 位 Windows 11（内部版本 20348 或更高），游戏通过一个支持 `mods` 文件夹的加载器启动（DelusionFix／LARP 或其他兼容加载器），并且用**窗口化**或**无边框窗口**模式运行。
-2. 打开 [Releases](https://github.com/mpegavi/hearclear-updates/releases/latest)，下载最新的 `HearClear-vX.Y.Z-windows-x64.zip` 并解压。
+2. 打开 [Releases](https://github.com/mpegavi/hearclear-mods/releases/latest)，下载最新的 `HearClear-vX.Y.Z-windows-x64.zip` 并解压。
 3. **先退出游戏**，把解压出来的 `HearClear.dll`、`HearClear-Setup.exe` 和 `HearClear-fonts` 文件夹一起放进加载器会读取的 `mods` 目录。常见位置：
    - DelusionFix／LARP：`Larp\mods\` 或 `Larp\bin\mods\`（也可以放到 `%LOCALAPPDATA%\larp\mods\`）
    - 使用 `DF\mods\` 结构的 DelusionFix 整合包：对应的 `DF\mods\`
@@ -144,7 +144,7 @@ Larp\mods\
 ### 更新程序本身
 
 - **自动更新**：打开设置程序，在 **「关于」** 页点 **「检查新版本」**。发现有新版本后会从公开更新源下载安装包，校验大小和摘要后自动替换。
-- **手动更新**：退出游戏，从 [Releases](https://github.com/mpegavi/hearclear-updates/releases/latest) 下载新版 `HearClear-vX.Y.Z-windows-x64.zip` 并解压，用新的 `HearClear.dll`、`HearClear-Setup.exe` 和 `HearClear-fonts` 覆盖 Mod 目录里的同名项目，再启动游戏。
+- **手动更新**：退出游戏，从 [Releases](https://github.com/mpegavi/hearclear-mods/releases/latest) 下载新版 `HearClear-vX.Y.Z-windows-x64.zip` 并解压，用新的 `HearClear.dll`、`HearClear-Setup.exe` 和 `HearClear-fonts` 覆盖 Mod 目录里的同名项目，再启动游戏。
 - 更新程序不会动已经安装的字幕库，`hearclear.json` 设置和 `hud-layout.json` 布局也会保留。
 
 ### 更新字幕库
