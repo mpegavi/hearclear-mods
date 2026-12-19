@@ -203,7 +203,7 @@ cargo test --locked
 
 ## 许可与致谢
 
-- HearClear 源码采用 [GPL-3.0](LICENSE)。
+- HearClear 源码采用 GPL-3.0 许可（全文见安装包内附带的 LICENSE）。
 - 字幕与识别资源的版权归原权利人所有，分发与引用说明见 安装包内附带的 THIRD_PARTY.md。
 - 随包字体采用 SIL Open Font License 1.1，许可文本位于 `HearClear-fonts` 目录。
 
