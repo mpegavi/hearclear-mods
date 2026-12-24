@@ -14,7 +14,7 @@ GTA6（GTA VI）实时字幕 Mod：支持简体中文、繁體中文、한국어
 [Download HearClear](https://github.com/mpegavi/hearclear-mods/releases/latest) · [Subtitle & recognition packs](https://github.com/mpegavi/hearclear-mods/releases) · [Report an issue](https://github.com/mpegavi/HearClear/issues)
 
 [![stars](https://img.shields.io/github/stars/mpegavi/HearClear?style=flat&label=stars&color=ffd166)](https://github.com/mpegavi/HearClear)
-[![license](https://img.shields.io/github/license/mpegavi/HearClear?style=flat&label=license&color=orange)](LICENSE)
+[![license](https://img.shields.io/github/license/mpegavi/HearClear?style=flat&label=license&color=orange)](https://github.com/mpegavi/HearClear/blob/main/LICENSE)
 [![release](https://img.shields.io/github/v/release/mpegavi/hearclear-mods?style=flat&label=release&color=0078D4)](https://github.com/mpegavi/hearclear-mods/releases/latest)
 [![platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?logo=windows&logoColor=white)](https://github.com/mpegavi/HearClear)
 [![language](https://img.shields.io/badge/language-Rust-dea584?logo=rust&logoColor=white)](https://github.com/mpegavi/HearClear)
