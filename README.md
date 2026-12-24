@@ -4,8 +4,6 @@
 
 **Radio, songs, street talk and police radio — captioned live, recognised on your own machine.**
 
-> 这里是 HearClear 的公开下载与更新页：安装包见 [Releases](https://github.com/mpegavi/hearclear-mods/releases/latest)，程序内的自动更新也从这里获取新版本。
-
 **电台、歌声、路人说话、警频通话——本机识别，实时上屏。**
 
 GTA6 / GTA VI real-time subtitle mod with Chinese, Traditional Chinese, Korean and Russian support. Subtitles for everything the game plays, plus a police status card that keeps itself up to date.
@@ -24,6 +22,8 @@ GTA6（GTA VI）实时字幕 Mod：支持简体中文、繁體中文、한국어
 </div>
 
 ---
+
+> 这里是 HearClear 的公开下载与更新页：安装包见 [Releases](https://github.com/mpegavi/hearclear-mods/releases/latest)，程序内的自动更新也从这里获取新版本。完整说明与反馈见 [主仓库](https://github.com/mpegavi/HearClear)。
 
 Subtitles appear live in the game, styled and placed by you, with one-click online updates for the recognition packs, the subtitle text and the program itself.
 
@@ -140,9 +140,9 @@ Hotkeys only fire while the game window is in the foreground, and can be changed
 
 ### Documentation
 
-- [Settings reference (Chinese)](docs/settings.md)
-- [Release notes](docs/releases/)
-- [License (GPL-3.0)](LICENSE) · [Third-party notices](THIRD_PARTY.md)
+- [Settings reference (Chinese)](https://github.com/mpegavi/HearClear/blob/main/docs/settings.md)
+- [Release notes](https://github.com/mpegavi/HearClear/blob/main/docs/releases/)
+- [License (GPL-3.0)](https://github.com/mpegavi/HearClear/blob/main/LICENSE) · [Third-party notices](https://github.com/mpegavi/HearClear/blob/main/THIRD_PARTY.md)
 
 ---
 
@@ -258,25 +258,25 @@ HearClear 有两条识别路径，它们不是二选一：音频指纹一直开�
 
 | 位置预览 | 配色与字号 |
 | --- | --- |
-| ![位置预览](docs/images/launcher/zh-Hans/06-preview.png) | ![配色与字号](docs/images/launcher/zh-Hans/04-appearance.png) |
+| ![位置预览](https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/launcher/zh-Hans/06-preview.png) | ![配色与字号](https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/launcher/zh-Hans/04-appearance.png) |
 | **通用（语言设置）** | **资源下载** |
-| ![通用](docs/images/launcher/zh-Hans/01-general.png) | ![资源下载](docs/images/launcher/zh-Hans/07-resources.png) |
+| ![通用](https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/launcher/zh-Hans/01-general.png) | ![资源下载](https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/launcher/zh-Hans/07-resources.png) |
 | **频道状态** | **字体与同步** |
-| ![频道状态](docs/images/launcher/zh-Hans/02-channels.png) | ![字体与同步](docs/images/launcher/zh-Hans/03-font.png) |
+| ![频道状态](https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/launcher/zh-Hans/02-channels.png) | ![字体与同步](https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/launcher/zh-Hans/03-font.png) |
 | **警频与警情** | **关于（含 ViceHook 管理）** |
-| ![警频与警情](docs/images/launcher/zh-Hans/05-police.png) | ![关于](docs/images/launcher/zh-Hans/08-about.png) |
+| ![警频与警情](https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/launcher/zh-Hans/05-police.png) | ![关于](https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/launcher/zh-Hans/08-about.png) |
 
 ### English interface（界面语言选 English）
 
 | Layout preview | Colors & sizes |
 | --- | --- |
-| ![Layout preview](docs/images/launcher/en/06-preview.png) | ![Colors & sizes](docs/images/launcher/en/04-appearance.png) |
+| ![Layout preview](https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/launcher/en/06-preview.png) | ![Colors & sizes](https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/launcher/en/04-appearance.png) |
 | **General (language settings)** | **Resources** |
-| ![General](docs/images/launcher/en/01-general.png) | ![Resources](docs/images/launcher/en/07-resources.png) |
+| ![General](https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/launcher/en/01-general.png) | ![Resources](https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/launcher/en/07-resources.png) |
 | **Channels** | **Fonts & timing** |
-| ![Channels](docs/images/launcher/en/02-channels.png) | ![Fonts & timing](docs/images/launcher/en/03-font.png) |
+| ![Channels](https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/launcher/en/02-channels.png) | ![Fonts & timing](https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/launcher/en/03-font.png) |
 | **Police & card** | **About (ViceHook)** |
-| ![Police & card](docs/images/launcher/en/05-police.png) | ![About](docs/images/launcher/en/08-about.png) |
+| ![Police & card](https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/launcher/en/05-police.png) | ![About](https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/launcher/en/08-about.png) |
 
 ## 发布包说明
 
