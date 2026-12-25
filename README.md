@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/icon.png" width="112" alt="HearClear icon">
+<img src="https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/icon.png" width="112" alt="HearClear icon">
 
 # HearClear
 
