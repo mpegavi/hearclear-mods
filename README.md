@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/images/icon.png" width="112" alt="HearClear icon">
+
 # HearClear
 
 **Radio, songs, street talk and police radio — captioned live, recognised on your own machine.**
@@ -84,7 +86,7 @@ Game data is the optional second path. It needs [ViceHook](https://github.com/0x
 **What changes when it is on.**
 - **Recognises by identity, not similarity.** If the game says it is playing asset X, HearClear looks X up in the subtitle library and locks that line directly. Two lines that sound alike cannot be confused, and the cue timing follows the real playback position.
 - **Skips the fingerprint work when it hits.** The matching window is treated as confirmed, so no FFT, landmark hashing, index lookup, multi-view check or multi-window wait is needed for it. That is where the lower CPU use and shorter delay come from — most noticeable on the police and music channels, which have the largest libraries.
-- **Wanted level for the police card.** The card closes when the stars go away instead of waiting for an idle timeout.
+- **Wanted level for the police card.** The card closes when the stars go away instead of waiting for an idle timeout; while the stars are up it also keeps its last known details (position, vehicle, description) instead of letting them expire.
 - **Nothing else changes on screen.** Lines still go through the same caption hold times, history, styling and position previews.
 
 **When it falls back.** Unknown audio that is not in the library, a game build whose anchors do not match, a probe that stops updating, or no ViceHook at all: the same window is handled by audio fingerprints, and `hearclear.log` records why (`game data:` / `game probe:` lines). You can switch the setting off at any time without restarting; installing or updating ViceHook itself needs the game closed.
@@ -93,11 +95,19 @@ Game data is the optional second path. It needs [ViceHook](https://github.com/0x
 
 **Check that it works.** Turn on 「读取游戏状态（ViceHook）」 in Channels → other display options, start the game and look at `hearclear.log`: a working setup shows `game data: ViceHook <version> detected (game ...); wanted stars script registered, audio probe started` and `game probe: anchors <n>/<total> (radio=true, speech=true)`, then `game probe: radio entry=...` / `game probe: speech container=...` when sounds play. If you see `ViceHook.dll not loaded`, `memory exports unavailable` or `no usable anchors`, the probe is not running and fingerprints are in use. ViceHook itself can be removed with its own `install.bat -Uninstall`.
 
+The probe waits for ViceHook to finish its own start-up (it finds the game image and scans the natives on its own schedule) before it resolves anything, and if `patternFind` cannot give a unique match it scans the game's `.text` section itself. Street dialogue is identified by the speaker's voice hash plus the stream id from the subtitle library, which is what makes the per-pedestrian numbers and the nearby speakers work. The log rotates at 256 KB; the previous one is kept as `hearclear.log.old` so the start-up lines survive.
+
 ### How it looks
 
 Lyrics can scroll or stay on a single line, with the current line picked out and the neighbours dimmed. Radio history stays on screen while people talk quickly, so you can read back instead of replaying. Street dialogue uses the speaker's name from the subtitle catalogue as its prefix, falling back to a generic label when the catalogue has no name.
 
 The police card follows the radio: every call updates the board with the location, the vehicle, who was described and how they looked, and which units are on the way. The same person reported twice is merged, and details that have gone stale are rewritten as "last known vehicle" so they are not read as current.
+
+The heading carries the state in the game's own colour — warm orange while the suspect is being seen, amber while the area is cordoned, grey once the report is history — with a shorter second line for the detail that follows ("targets' features known"). The top right shows when the card was last updated, and only the rows whose age matters (where, which units, tracker) get a time of their own. When the board grows past the space it has, the rest folds into pages: the footer says how many items are left, a row of dots says which page you are on, and the pages turn every six seconds, so nothing stays hidden for good. A major event that has gone quiet collapses into one small grey line under the heading ("previously · …"); when it is the only thing left the card becomes an archived notice that folds itself away after a few seconds — the same happens to the end-of-pursuit summary.
+
+The police radio underneath is styled the same way. The line being spoken right now is a block: a coloured bar on the left, the speaker's name on its own line, the text indented to the right of the bar. Older lines stay inline as "speaker: text" in grey. When the next line arrives, the line that was being spoken slides diagonally up-left into the grey inline row instead of jumping. Speaker labels take the "title / label" colour from the settings; a switch there gives each role (dispatch, air support, ground officer, military) its own colour.
+
+With game data on, every pedestrian gets a number of their own (`路人¹`) so you can tell who is talking, and other speakers nearby show up under a divider, nearest first. The settings app keeps a label in its title bar saying which recognition path is running right now — game data with an audio fallback, or audio fingerprints — and the channel page repeats it together with the probe's own result.
 
 You decide how it looks. Fonts, sizes, colours, opacity, letter spacing and which language to show (translation first, original only, or both — the choices follow the subtitle language) are set per region. The position preview lets you drag each region where you want it, snapping to edges and centres, and it shows the real in-game rendering while you do it.
 
@@ -137,6 +147,9 @@ Hotkeys only fire while the game window is in the foreground, and can be changed
 | Channel loaded but no subtitles | Check the channel switch, the "show subtitles by default" option, and that the game runs windowed or borderless. |
 | Resource download fails | Retry the same pack — verified parts are reused. The police pack needs plenty of free disk space. |
 | ViceHook switch is on but nothing changed | Check `hearclear.log` for `game data:` / `game probe:` lines: install or update ViceHook from About (game closed), confirm the game is build 1.0.2.1 and ViceHook 0.12+, and that `game probe: anchors` has no missing radio/speech anchors. Without them HearClear falls back to fingerprints on purpose. |
+| NPC lines have no number and no nearby speakers | The title bar chip should read "game data + audio fallback"; in `hearclear.log` the `npc probe:` line must say `snapshot_fresh=true` and `with_speaker` above zero. |
+| Game data reports `anchors 0/10` | The anchors were taken from game build 1.0.2.1; a different build cannot match them and the probe stays off. |
+| The start-up lines are missing from the log | The log rotates; the previous one is kept as `hearclear.log.old` next to it. |
 
 ### Documentation
 
@@ -197,7 +210,7 @@ HearClear 有两条识别路径，它们不是二选一：音频指纹一直开�
 **打开后有什么变化。**
 - **按身份识别，不靠像不像。** 游戏说在放资产 X，HearClear 就直接在字幕库里找 X 并锁定那一句；听起来相近的两句不会被认混，换句时间也跟着真实播放位置走。
 - **命中的窗口跳过指纹计算。** 这一窗直接当作已确认，不用再做 FFT、地标哈希、查倒排表、多视图复查和多窗口等待；CPU 占用更低、字幕出现更快，警频和音乐这两个库最大的频道最明显。
-- **通缉星级接进警情卡。** 消星后卡片及时收起，不用再等空闲超时。
+- **通缉星级接进警情卡。** 消星后卡片及时收起，不用再等空闲超时；星级还在时，卡片会保留最后已知的信息（位置、载具、人物描述），不按 120 秒静默或事实寿命提前收起。
 - **画面上没有别的变化。** 句子照样走原来的停留时间、历史、样式和位置预览。
 
 **什么时候回退。** 库里没收录的音频、锚点对不上的游戏版本、探针超过 1.5 秒没更新，或者根本没装 ViceHook：同一个窗口照常交给音频指纹处理，`hearclear.log` 里会用 `game data:` / `game probe:` 行写明原因。开关随时可以关，不用重启游戏；安装或更新 ViceHook 本身需要先退出游戏。
@@ -211,6 +224,12 @@ HearClear 有两条识别路径，它们不是二选一：音频指纹一直开�
 歌词可以滚动也可以只留一行，当前行亮一点、前后两句淡一点。电台说得快的时候会把上一句留在屏幕上，回头看不用重播。路人对话带上说话人的名字作前缀（字幕库没给名字时显示「路人：」）。
 
 警情卡跟着警频走：每通报一次，右边的信息板就更新一次——地点、车辆、涉案人员长什么样、警力怎么调度。同一个人被说过两次只留一条，过期信息会改写成「最后已知载具」，不会被当成现在的情况。
+
+卡头用游戏里的语气色写当前状态（目视追捕暖橙、区域警戒琥珀、过期灰蓝），后面跟一行小字副标题（「目标特征未知」）；右上角是「更新于 N 秒前」，只有真的有时效的行（现场、警力、追踪）才带自己的时间。内容超出卡高时会折叠分页：底部写「第 x/y 页 · 还有 N 条情报」+ 页码点，每 6 秒轮换一页，不会永远看不到。重大事件过期后收成标题下一行灰蓝小字「此前 · …」；只剩它一条时整张卡变成「重大事件 · 已归档」，停几秒后自动收起——追捕结束的摘要同样会收起。
+
+下面的警频字幕条是同一个风格：正在播的那一条是块式（左侧一条标签色竖线、说话人独占一行、正文缩进到竖线右侧），旧行是「说话人：正文」的内联灰字；新一句进来时，刚才那条斜左上滑进旧行位置，不会硬跳。说话人标签默认用设置里的「标题/标签」颜色，也可以在设置里打开「按角色着色」，让调度中心／空中支援／地面警员／军方各用一色。
+
+打开游戏数据后，路人会带上自己的编号（`路人¹`），附近的说话人按距离从近到远排在分隔线下面。设置程序顶栏常驻一行「识别方式：…」，任何页面都能一眼看出现在走的是游戏数据还是音频指纹。
 
 样式由你定。字体、字号、颜色、透明度、字距、显示哪种语言（译文优先／仅显示原文／双语，选项跟着「数据库语言」变化）都能按区域分开设置。位置预览里可以把每个区域直接拖到想要的地方，靠近边缘或中线会自动对齐，而且看到的就是游戏里的实际渲染效果。
 
@@ -239,15 +258,19 @@ HearClear 有两条识别路径，它们不是二选一：音频指纹一直开�
 - 汇总人物外貌、衣着、威胁和行为特征；同一目标反复播报时只保留最新信息。
 - 记录警力调度与到场进度，支援单位按阶段排序。
 - 旧消息会自动改写成「最后已知载具」「上次通报：…」等说法，避免把旧情况当成当前状态。
-- 追捕结束或通报撤回时显示结束提示并停留几秒；其余时间卡片不会自动消失。
+- 追捕结束或通报撤回时显示结束提示并停留几秒（10 秒后自动收起）；其余时间卡片不会自动消失。
+- 卡头按语气色分主副标题，右上角显示「更新于 N 秒前」；只有有时效的行（现场、警力、追踪）显示各自的时间。
+- 内容超出卡高时折叠分页，底部写「第 x/y 页 · 还有 N 条情报」+ 页码点，每 6 秒轮换一页。
+- 重大事件过期后收成标题下的「此前 · …」小字；只剩事件时转为「重大事件 · 已归档」，停几秒后淡出。
+- 警频字幕条：当前播报是块式（竖线 + 说话人独占一行 + 正文缩进），旧行是灰色内联；切换时旧条斜左上滑进旧行位置。说话人标签默认跟随「标题/标签」颜色，可选按角色着色。
 - 支持仅播报、播报＋警情卡、仅警情卡三种显示模式，可调播报条数和卡片宽度。
 - 警情卡外观可选「常驻文字卡（静态）」或「动态状态卡」（含 30 秒无更新自动收起、淡入淡出与位置阻尼、通缉描边与脉冲等；警情卡与警频一起切换，动态外观下警频固定最多 3 行）；两种外观共用「位置预览」里警情卡的位置。
 
 ### 显示与操作
 
 - 四个频道可以单独开关、设置快捷键和默认显示状态。
-- 字幕可按区域分别设置字体、字号、颜色、不透明度、字间距、字幕显示方式（译文优先／仅显示原文／双语，选项跟着「数据库语言」变化）和时间偏移。
-- 在设置程序的「位置预览」页可以预览并拖动、缩放各个字幕区域，也能选用 `hud-layout.json` 布局文件。
+- 字幕可按区域分别设置字体、字号、颜色、不透明度、字间距、字幕显示方式（译文优先／仅显示原文／双语，选项跟着「数据库语言」变化）；时间偏移只在配置里调整。
+- 在设置程序的「位置预览」页可以预览并拖动、缩放各个字幕区域；`hud-layout.json` 布局文件仍可在配置里启用（`use_custom_layout` / `hud_layout_file`）。
 - 字幕以透明覆盖层绘制，不会抢走游戏焦点。
 
 ## 界面截图
@@ -261,8 +284,8 @@ HearClear 有两条识别路径，它们不是二选一：音频指纹一直开�
 | ![位置预览](https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/launcher/zh-Hans/06-preview.png) | ![配色与字号](https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/launcher/zh-Hans/04-appearance.png) |
 | **通用（语言设置）** | **资源下载** |
 | ![通用](https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/launcher/zh-Hans/01-general.png) | ![资源下载](https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/launcher/zh-Hans/07-resources.png) |
-| **频道状态** | **字体与同步** |
-| ![频道状态](https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/launcher/zh-Hans/02-channels.png) | ![字体与同步](https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/launcher/zh-Hans/03-font.png) |
+| **频道状态** | **字体与字幕** |
+| ![频道状态](https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/launcher/zh-Hans/02-channels.png) | ![字体与字幕](https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/launcher/zh-Hans/03-font.png) |
 | **警频与警情** | **关于（含 ViceHook 管理）** |
 | ![警频与警情](https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/launcher/zh-Hans/05-police.png) | ![关于](https://raw.githubusercontent.com/mpegavi/HearClear/main/docs/images/launcher/zh-Hans/08-about.png) |
 
@@ -357,10 +380,10 @@ Larp\mods\
 
 双击 `HearClear-Setup.exe`，或者在游戏内按 `Ctrl + Shift + U` 打开。设置分为八个页面：
 
-- **通用**：界面语言（跟随系统／简体中文／English）、数据库语言（简体中文、繁體中文、한국어、Русский，选择时会提示各频道覆盖情况）、默认显示开关、字幕显示方式（译文优先／仅显示原文／双语，选项跟着「数据库语言」变化）、资源目录、界面布局与全局快捷键。
+- **通用**：界面语言（跟随系统／简体中文／English）、数据库语言（简体中文、繁體中文、한국어、Русский，选择时会提示各频道覆盖情况）、默认显示开关、字幕显示方式（译文优先／仅显示原文／双语，选项跟着「数据库语言」变化）、资源目录与全局快捷键。
 - **频道状态**：四个频道各自的开关、快捷键，以及资源状态和游戏内状态（未安装、已安装 · 待加载、已加载、加载失败、显示中）。
-- **字体与同步**：每个区域的字体和字间距，四个频道各自的字幕显示方式（译文优先／仅显示原文／双语）和时间微调（−5000 至 5000 毫秒），以及歌词样式。
-- **配色与字号**：每个区域的颜色、不透明度和字号（含警频播报与警情卡的小字），以及「放不下时自动缩字」开关。
+- **字体与字幕**：每个区域的字体和字间距，四个频道各自的字幕显示方式（译文优先／仅显示原文／双语），以及歌词样式；时间微调（`offset_ms`，−5000 至 5000 毫秒）只在配置里调整。
+- **配色与字号**：每个区域的颜色、不透明度和字号（含警频播报与警情卡的小字）；「放不下时自动缩字」（`fit_text`）只在配置里调整。
 - **警频与警情**：警频显示模式（仅播报／播报＋警情卡／仅警情卡）、警情卡外观（常驻文字卡／动态状态卡）、播报条数、警情卡宽度（260–420 像素）；卡片宽度只作用于常驻文字卡。
 - **位置预览**：Windows 上用真实的 HUD 渲染器画出字幕、歌词、警情卡的实际样子；拖动即可移动、拖边改大小，靠近边缘或中线会自动吸附并显示参考线，空格切换选区、方向键微调，可一键「重置位置与大小」，也可全屏预览。
 - **资源下载**：一张表列出四个频道，每行左边是识别库（音频指纹）、右边是当前语言的字幕文字；勾选一行即安装这一行需要的内容，进度、下载大小与安装状态都在同一屏里；警频播报的增量补丁在需要时自动使用（不用手动选择）。
@@ -416,6 +439,9 @@ Larp\mods\
 | 有电台对白但没有歌词 | 电台与播客和音乐歌词是两个独立的识别库，在「频道状态」分别看一下是否已加载；只有收录的歌曲才会显示歌词。 |
 | 资源下载失败 | 重新勾选同一个包继续下载，已校验过的部分会复用；同时检查磁盘剩余空间，警频播报识别库需要额外解压空间。 |
 | 打开 ViceHook 开关后没有变化 | 看 `hearclear.log` 里的 `game data:` / `game probe:` 行：先在关于页安装或更新 ViceHook（先退出游戏），确认游戏是 1.0.2.1、ViceHook 0.12 以上，并且 `game probe: anchors` 里电台/语音锚点没有缺失；缺失时 HearClear 会按设计退回指纹识别。 |
+| 路人字幕没有编号、也没有附近说话人 | 顶栏标签应显示「识别方式：游戏数据 + 声音识别回退」；`hearclear.log` 的 `npc probe:` 行必须是 `snapshot_fresh=true` 且 `with_speaker` 大于 0。 |
+| 游戏数据报 `anchors 0/10` | 锚点取自游戏 1.0.2.1，其它版本匹配不上，探针不会启动。 |
+| 日志开头的行不见了 | 日志会轮转，上一份完整日志留在同目录的 `hearclear.log.old`。 |
 | 字幕语言包有频道没有更新 | 该频道的字幕包暂时没有适配当前识别库的版本，安装器会跳过它并保留已有字幕，其余频道正常更新。先确认对应识别库已安装并更新到最新（勾选字幕语言包时会自动带上），之后点「检查更新」再试即可。 |
 | 音乐歌词显示「不含剧情歌曲」 | 剧情歌曲的识别数据在音乐识别库（`mission-lyrics.json`）里，不在字幕语言包里。若状态区提示有新版音乐识别库，先勾选「音乐歌词」更新识别库，再用字幕语言包补齐歌词文字；若提示现有数据库包不含剧情识别数据，只能等待发布带剧情数据的识别库，单独更新字幕语言包不会生效。 |
 | 「检查新版本」失败 | 确认网络能访问公开更新源（`raw.githubusercontent.com` 或其镜像）；稍后重试，或按上面「手动更新」下载替换。 |
