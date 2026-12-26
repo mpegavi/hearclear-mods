@@ -1,8 +1,8 @@
 {
-  "version": "3.4.18",
+  "version": "3.4.19",
   "published": "2026-12-26",
-  "notes": "https://github.com/mpegavi/hearclear-mods/releases/tag/v3.4.18",
-  "zip": "https://github.com/mpegavi/hearclear-mods/releases/download/v3.4.18/HearClear-v3.4.18-windows-x64.zip",
-  "size": 62326115,
-  "sha256": "5ab697e85ed3a307aec753d4cf62101fbf9f20cb46f2423713a4fb1a7e277354"
+  "notes": "https://github.com/mpegavi/hearclear-mods/releases/tag/v3.4.19",
+  "zip": "https://github.com/mpegavi/hearclear-mods/releases/download/v3.4.19/HearClear-v3.4.19-windows-x64.zip",
+  "size": 62322693,
+  "sha256": "f5271317a78d87ed20511e4c3309110eade0795c4164eba6dcbb18fb9bb80117"
 }
